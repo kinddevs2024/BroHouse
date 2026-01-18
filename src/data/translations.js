@@ -16,6 +16,49 @@ export const translations = {
       broadcast: "Post Yuborish",
       logout: "Chiqish",
     },
+
+    // Booking
+    // Booking
+    booking: {
+      title: "Qabulga yozilish",
+      loading: "Yuklanmoqda...",
+      step1: "Doktor va vaqt",
+      step2: "Xizmat",
+      step3: "Ma'lumotlar",
+      step1Title: "Doktor va vaqtni tanlang",
+      step2Title: "Xizmatni tanlang",
+      step1Help: "Xizmatlarni tanlang.",
+      selectDoctor: "Doktorni tanlang",
+      selectDate: "Kunni tanlang",
+      selectTime: "Vaqtni tanlang",
+      selectService: "Xizmatni tanlang",
+      selectedCount: "{count} ta tanlandi",
+      allCategories: "Barchasi",
+      noServices: "Ushbu kategoriyada xizmatlar topilmadi",
+      success: "Bron muvaffaqiyatli yuborildi",
+      summaryTitle: "Xulosa",
+      summaryBarber: "Doktor:",
+      summaryDate: "Sana va vaqt:",
+      summaryServices: "Xizmatlar",
+      personalDetails: "Shaxsiy ma'lumotlar",
+      firstNameLabel: "Ismingizni kiriting",
+      firstNamePlaceholder: "Ismingizni kiriting",
+      lastNameLabel: "Familiyangizni kiriting",
+      lastNamePlaceholder: "Familiyangizni kiriting",
+      phoneLabel: "Telefon raqami",
+      phonePlaceholder: "Telefon raqamingiz",
+      back: "Orqaga",
+      next: "Keyingi",
+      submit: "Yuborish",
+      submitting: "Yuborilmoqda...",
+      errorNetwork: "Tarmoq xatosi. Qayta urinib ko'ring.",
+      errorTimeRange: "Vaqt 08:00 - 21:00 oralig'ida bo'lishi kerak.",
+      errorTimeFormat: "Vaqt formati HH:MM bo'lishi kerak.",
+      errorStep1: "Iltimos, doktor, sana va vaqtni tanlang.",
+      errorStep2: "Iltimos, kamida bitta xizmatni tanlang.",
+    },
+
+
     // Footer
     footer: {
       contacts: "Kontaktlar",
@@ -24,10 +67,10 @@ export const translations = {
     },
     // Contact
     contact: {
-      tagline: "BROHOUSE | PREMIUM class ✨",
-      description: "Erkaklar uchun ideal imidj",
-      subtitle: "💈 Professional Barberlar | Qulay atmosfera",
-      address: "Toshkent, Shayxontohur tumani, Kurilish ko'chasi, 9, Tashkent, Uzbekistan",
+      tagline: "Xatna Markazi",
+      description: "Qonsiz, og'riqlarsiz Xatna amaliyoti",
+      subtitle: "Qabulga yozilish",
+      address: "Toshkent",
     },
     // Services
     services: {
@@ -62,32 +105,33 @@ export const translations = {
     ],
     // Working Hours
     workingHours: {
-      sunday: "YAKSHANBA",
-      monday: "DUSHANBA",
-      tuesday: "SESHANBA",
-      wednesday: "CHORSHANBA",
-      thursday: "PAYSHANBA",
-      friday: "JUMA",
-      saturday: "SHANBA",
+      sunday: "Yakshanba",
+      monday: "Dushanba",
+      tuesday: "Seshanba",
+      wednesday: "Chorshanba",
+      thursday: "Payshanba",
+      friday: "Juma",
+      saturday: "Shanba",
     },
     // Home page
     home: {
-      welcome: "XUSH KELIBSIZ",
-      bookOnline: "Onlayn bron qilish",
-      loadingServices: "Xizmatlar yuklanmoqda...",
-      clientReviews: "Mijozlar sharhlari",
-      loadingReviews: "Sharhlar yuklanmoqda...",
-      noReviews: "Hozircha sharhlar yo'q",
-      welcomeTitle: "Premium barbershopga xush kelibsiz",
-      welcomeDesc: "Bizning barbershopimizda siz professional xizmatlar va qulay atmosfera topasiz. Bizning mutaxassislarimiz har bir mijozga individual yondashuv bilan yuqori sifatli xizmatlar ko'rsatadi.",
-      consultationTitle: "Bepul individual maslahat uchun bizning professional barberlarimiz bilan bog'laning",
       whyChooseUs: "Nima uchun bizni tanlashadi?",
       whyChooseUsDesc: "Bundan tashqari, ko'p odamlar Toshkentdagi {tagline} ni afzal ko'rishlarining yana 5 ta sababi bor...",
       workingHours: "Ish vaqti",
-      prices: "Narxlar",
-      loadingPrices: "Narxlar yuklanmoqda...",
-      pricesNotFound: "Narxlar topilmadi",
-      defaultClientName: "Mijoz",
+
+      welcomeTitleLine1: "XUSH KELIBSIZ",
+      welcomeTitleLine2: "PROFESSIONAL XATNA MARKAZIGA",
+      welcomeDescription:
+        "Bizning xatna markazimizda farzandingiz uchun xavfsiz, steril va zamonaviy sharoitda xizmatlar ko'rsatiladi. Tajribali mutaxassislarimiz har bir bolaga individual yondashuv asosida, ota-onalar xotirjamligini ta'minlagan holda xizmat qiladi.",
+      consultTitleLine1: "Bepul individual konsultatsiya uchun",
+      consultTitleLine2: "professional shifokorimiz bilan bog'laning",
+      ctaBooking: "ONLAYN RO'YXATDAN O'TISH",
+      pricingTitle: "Xizmat Narxlari",
+      pricingItems: [{ name: "Lazer Usulida", price: "400 ming so'm" }],
+      commentsTitle: "Mijozlarimiz fikrlari",
+      commentsLoading: "Izohlar yuklanmoqda...",
+      commentsEmpty: "Hozircha izohlar yo'q",
+
     },
   },
   eng: {
@@ -107,6 +151,49 @@ export const translations = {
       broadcast: "Send Post",
       logout: "Logout",
     },
+
+    // Booking
+    // Booking
+    booking: {
+      title: "Appointment Booking",
+      loading: "Loading...",
+      step1: "Doctor & Time",
+      step2: "Service",
+      step3: "Details",
+      step1Title: "Select doctor and time",
+      step2Title: "Select a service",
+      step1Help: "Select services.",
+      selectDoctor: "Select doctor",
+      selectDate: "Select date",
+      selectTime: "Select time",
+      selectService: "Select services",
+      selectedCount: "{count} selected",
+      allCategories: "All",
+      noServices: "No services found in this category",
+      success: "Booking submitted successfully",
+      summaryTitle: "Summary",
+      summaryBarber: "Doctor:",
+      summaryDate: "Date and time:",
+      summaryServices: "Services",
+      personalDetails: "Personal details",
+      firstNameLabel: "First name",
+      firstNamePlaceholder: "Enter your first name",
+      lastNameLabel: "Last name",
+      lastNamePlaceholder: "Enter your last name",
+      phoneLabel: "Phone number",
+      phonePlaceholder: "Your phone number",
+      back: "Back",
+      next: "Next",
+      submit: "Submit",
+      submitting: "Submitting...",
+      errorNetwork: "Network error. Please try again.",
+      errorTimeRange: "Time must be between 08:00 and 21:00.",
+      errorTimeFormat: "Time format must be HH:MM.",
+      errorStep1: "Please select doctor, date, and time.",
+      errorStep2: "Please select at least one service.",
+    },
+
+
     // Footer
     footer: {
       contacts: "Contacts",
@@ -115,10 +202,10 @@ export const translations = {
     },
     // Contact
     contact: {
-      tagline: "BROHOUSE | PREMIUM class ✨",
-      description: "Perfect image for men",
-      subtitle: "💈 Professional Barbers | Comfortable atmosphere",
-      address: "Tashkent, Shaykhontokhur district, Kurilish street, 9, Tashkent, Uzbekistan",
+      tagline: "Xatna Markazi",
+      description: "Bloodless, pain-free circumcision procedure",
+      subtitle: "Appointment Booking",
+      address: "Tashkent",
     },
     // Services
     services: {
@@ -163,22 +250,26 @@ export const translations = {
     },
     // Home page
     home: {
-      welcome: "WELCOME",
-      bookOnline: "Book Online",
-      loadingServices: "Loading services...",
-      clientReviews: "Client Reviews",
-      loadingReviews: "Loading reviews...",
-      noReviews: "No reviews yet",
-      welcomeTitle: "Welcome to Premium Barbershop",
-      welcomeDesc: "In our barbershop you will find professional services and a comfortable atmosphere. Our specialists provide high-quality services with an individual approach to each client.",
-      consultationTitle: "Contact our professional barbers for a free individual consultation",
       whyChooseUs: "Why Choose Us?",
       whyChooseUsDesc: "In addition, there are 5 more reasons why many people prefer {tagline} in Tashkent...",
       workingHours: "Working Hours",
       prices: "Prices",
       loadingPrices: "Loading prices...",
       pricesNotFound: "Prices not found",
-      defaultClientName: "Client",
+
+      welcomeTitleLine1: "WELCOME",
+      welcomeTitleLine2: "PROFESSIONAL CIRCUMCISION CENTER",
+      welcomeDescription:
+        "At our circumcision center, your child receives services in safe, sterile, and modern conditions. Our experienced specialists provide an individual approach to each child while ensuring parents' peace of mind.",
+      consultTitleLine1: "For a free individual consultation",
+      consultTitleLine2: "contact our professional doctor",
+      ctaBooking: "BOOK ONLINE",
+      pricingTitle: "Service Prices",
+      pricingItems: [{ name: "Laser Method", price: "400,000 UZS" }],
+      commentsTitle: "Clients' Reviews",
+      commentsLoading: "Loading reviews...",
+      commentsEmpty: "No reviews yet",
+
     },
   },
   rus: {
@@ -198,6 +289,49 @@ export const translations = {
       broadcast: "Отправить пост",
       logout: "Выход",
     },
+
+    // Booking
+    // Booking
+    booking: {
+      title: "?????? ?? ?????",
+      loading: "????????...",
+      step1: "?????? ? ?????",
+      step2: "??????",
+      step3: "??????",
+      step1Title: "???????? ??????? ? ?????",
+      step2Title: "???????? ??????",
+      step1Help: "???????? ??????.",
+      selectDoctor: "???????? ?????",
+      selectDate: "???????? ????",
+      selectTime: "???????? ?????",
+      selectService: "???????? ??????",
+      selectedCount: "???????: {count}",
+      allCategories: "???",
+      noServices: "?????? ?? ??????? ? ???? ?????????",
+      success: "?????? ??????? ??????????",
+      summaryTitle: "????",
+      summaryBarber: "????:",
+      summaryDate: "???? ? ?????:",
+      summaryServices: "??????",
+      personalDetails: "?????? ??????",
+      firstNameLabel: "???",
+      firstNamePlaceholder: "??????? ???",
+      lastNameLabel: "???????",
+      lastNamePlaceholder: "??????? ???????",
+      phoneLabel: "????? ????????",
+      phonePlaceholder: "??? ????? ????????",
+      back: "?????",
+      next: "?????",
+      submit: "??????????",
+      submitting: "???????? ??????...",
+      errorNetwork: "?????? ????. ?????????? ??? ???.",
+      errorTimeRange: "????? ?????? ???? ????? 08:00 ? 21:00.",
+      errorTimeFormat: "?????? ??????? ?????? ???? HH:MM.",
+      errorStep1: "??????????, ???????? ???????, ???? ? ?????.",
+      errorStep2: "??????????, ???????? ???? ?? ???? ??????.",
+    },
+
+
     // Footer
     footer: {
       contacts: "Контакты",
@@ -206,10 +340,10 @@ export const translations = {
     },
     // Contact
     contact: {
-      tagline: "BROHOUSE | PREMIUM class ✨",
-      description: "Идеальный имидж для мужчин",
-      subtitle: "💈 Профессиональные Барберы | Комфортная атмосфера",
-      address: "Ташкент, Шайхантахурский район, улица Курилиш, 9, Tashkent, Uzbekistan",
+      tagline: "Xatna Markazi",
+      description: "Qonsiz, og'riqlarsiz Xatna amaliyoti",
+      subtitle: "?????? ?? ?????",
+      address: "Toshkent",
     },
     // Services
     services: {
@@ -254,49 +388,34 @@ export const translations = {
     },
     // Home page
     home: {
-      welcome: "ДОБРО ПОЖАЛОВАТЬ",
-      bookOnline: "Записаться онлайн",
-      loadingServices: "Загрузка услуг...",
-      clientReviews: "Отзывы клиентов",
-      loadingReviews: "Загрузка отзывов...",
-      noReviews: "Пока нет отзывов",
-      welcomeTitle: "Добро пожаловать в барбершоп премиум-класса",
-      welcomeDesc: "В нашем барбершопе вы найдете профессиональные услуги и комфортную атмосферу. Наши специалисты предоставляют высококачественные услуги с индивидуальным подходом к каждому клиенту.",
-      consultationTitle: "Свяжитесь с нашими профессиональными барберами для бесплатной индивидуальной консультации",
       whyChooseUs: "Почему выбирают нас?",
       whyChooseUsDesc: "Кроме того, есть еще 5 причин, почему многие люди предпочитают {tagline} в Ташкенте...",
       workingHours: "Режим работы",
       prices: "Цены",
       loadingPrices: "Загрузка цен...",
       pricesNotFound: "Цены не найдены",
-      defaultClientName: "Клиент",
+
+      welcomeTitleLine1: "????? ??????????",
+      welcomeTitleLine2: "? ???????????????? ????????",
+      welcomeDescription:
+        "? ????? ?????? ??????? ???????? ?????? ? ??????????, ?????????? ? ??????????? ????????. ??????? ???? ???????? ? ?????????????? ????????, ??????????? ??????????? ?????????.",
+      consultTitleLine1: "Для бесплатной индивидуальной консультации",
+      consultTitleLine2: "свяжитесь с нашим профессиональным врачом",
+      ctaBooking: "?????????? ??????",
+      pricingTitle: "Стоимость услуг",
+      pricingItems: [{ name: "Лазерный метод", price: "400 000 сум" }],
+      commentsTitle: "Отзывы клиентов",
+      commentsLoading: "Загрузка отзывов...",
+      commentsEmpty: "Пока нет отзывов",
+
     },
   },
 };
 
-// Map Google Translate language codes to our translation keys
-const languageCodeMap = {
-  'uz': 'uzb',
-  'uz-UZ': 'uzb',
-  'ru': 'rus',
-  'ru-RU': 'rus',
-  'en': 'eng',
-  'en-US': 'eng',
-  'en-GB': 'eng',
-};
-
 // Helper function to get translation
 export const getTranslation = (language, key) => {
-  // Map Google Translate language code to our translation key
-  const translationKey = languageCodeMap[language] || languageCodeMap[language?.split('-')[0]] || 'uzb';
-  
   const keys = key.split(".");
-  let value = translations[translationKey];
-  
-  // If translation key doesn't exist, try to find it in any available language
-  if (!value) {
-    value = translations.uzb || translations.rus || translations.eng;
-  }
+  let value = translations[language];
   
   for (const k of keys) {
     if (value && typeof value === "object" && k in value) {
@@ -317,4 +436,3 @@ export const getTranslation = (language, key) => {
   
   return value || key;
 };
-

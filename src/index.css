@@ -15,11 +15,23 @@
     scroll-behavior: smooth;
   }
 
-  body {
+body {
     @apply m-0 min-h-screen font-sans antialiased;
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    position: relative;
+  background-color: var(--med-bg);
+}
+
+/* Normalize palette colors for common utility classes */
+.bg-black {
+  background-color: #222222 !important;
+}
+
+  body.theme-light {
+    background-color: #ffffff;
+    color: #111111;
   }
 
   h1,
@@ -44,6 +56,95 @@
   }
 }
 
+:root {
+  --med-bg: #222222;
+  --med-surface: #49535a;
+  --med-text: #ffffff;
+  --med-accent: #2a7fba;
+  --med-accent-2: #49535a;
+  --med-accent-3: #dddddd;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(600px 400px at 15% 10%, rgba(42, 127, 186, 0.08), transparent 70%),
+    radial-gradient(700px 500px at 85% 20%, rgba(221, 221, 221, 0.08), transparent 75%),
+    radial-gradient(800px 600px at 40% 90%, rgba(73, 83, 90, 0.06), transparent 75%);
+}
+
+body.theme-light::before {
+  background:
+    radial-gradient(600px 400px at 15% 10%, rgba(42, 127, 186, 0.18), transparent 70%),
+    radial-gradient(700px 500px at 85% 20%, rgba(73, 83, 90, 0.16), transparent 75%),
+    radial-gradient(800px 600px at 40% 90%, rgba(221, 221, 221, 0.12), transparent 75%);
+}
+
+/* Light theme overrides for common dark classes */
+body.theme-light .bg-black {
+  background-color: #ffffff !important;
+}
+
+body.theme-light .text-white {
+  color: #111111 !important;
+}
+
+body.theme-light .bg-\[\#49535A\] {
+  background-color: #dddddd !important;
+}
+
+body.theme-light .bg-\[\#222222\] {
+  background-color: #dddddd !important;
+}
+
+body.theme-light .text-\[\#DDDDDD\] {
+  color: #49535a !important;
+}
+
+body.theme-light .bg-black\/40 {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+body.theme-light .bg-black\/50 {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Contact info cards invert against page background */
+.contact-card {
+  background-color: #ffffff !important;
+  color: #222222;
+}
+
+.contact-card .text-white {
+  color: #222222 !important;
+}
+
+.contact-card .text-\[\#DDDDDD\] {
+  color: #49535a !important;
+}
+
+body.theme-light .contact-card {
+  background-color: #222222 !important;
+  color: #ffffff;
+}
+
+body.theme-light .contact-card .text-white {
+  color: #ffffff !important;
+}
+
+body.theme-light .contact-card .text-\[\#DDDDDD\] {
+  color: #dddddd !important;
+}
+
+/* Contact page background should go light in light theme */
+body.theme-light .delivery-page {
+  background: #ffffff !important;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
@@ -53,24 +154,24 @@
     touch-action: manipulation;
   }
 
-  /* Premium Gold Accent Utilities */
+  /* Doctor palette accent utilities */
   .gold-glow {
     box-shadow:
-      0 0 30px rgba(184, 134, 11, 0.4),
-      0 0 60px rgba(184, 134, 11, 0.2),
-      inset 0 0 20px rgba(184, 134, 11, 0.1);
+      0 0 30px rgba(42, 127, 186, 0.35),
+      0 0 60px rgba(42, 127, 186, 0.18),
+      inset 0 0 20px rgba(42, 127, 186, 0.08);
   }
 
   .gold-glow-hover:hover {
-    box-shadow: 0 0 20px rgba(184, 134, 11, 0.5);
+    box-shadow: 0 0 20px rgba(42, 127, 186, 0.45);
   }
 
   .gold-border {
-    border-color: rgba(184, 134, 11, 0.3);
+    border-color: rgba(42, 127, 186, 0.35);
   }
 
   .gold-divider {
-    border-color: rgba(184, 134, 11, 0.2);
+    border-color: rgba(42, 127, 186, 0.25);
   }
 }
 
@@ -87,3 +188,4 @@
     font-size: 15px;
   }
 }
+

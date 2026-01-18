@@ -17,12 +17,6 @@ function Footer() {
             <p className="text-white opacity-80 text-sm sm:text-base">
               {getTranslation(language, "contact.tagline")}
             </p>
-            <p className="text-white opacity-70 text-xs sm:text-sm mt-2">
-              {getTranslation(language, "contact.description")}
-            </p>
-            <p className="text-white opacity-70 text-xs sm:text-sm mt-1">
-              {getTranslation(language, "contact.subtitle")}
-            </p>
           </div>
           <div>
             <h3 className="text-white text-lg sm:text-xl font-bold mb-3 sm:mb-4">{getTranslation(language, "footer.contacts")}</h3>
@@ -39,13 +33,15 @@ function Footer() {
               rel="noopener noreferrer"
               className="text-white opacity-80 hover:text-gold transition-colors text-sm sm:text-base"
             >
-              Instagram
+              {contactInfo.instagramHandle
+                ? `Instagram: ${contactInfo.instagramHandle}`
+                : "Instagram"}
             </a>
           </div>
         </div>
         <div className="border-t border-gold border-opacity-20 pt-6 sm:pt-8 text-center">
           <p className="text-white opacity-60 text-xs sm:text-sm">
-            &copy; {new Date().getFullYear()} BROHOUSE. {getTranslation(language, "footer.allRightsReserved")}.
+            &copy; {new Date().getFullYear()} Xatna Markazi. {getTranslation(language, "footer.allRightsReserved")}.
           </p>
         </div>
       </div>

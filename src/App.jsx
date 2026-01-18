@@ -4,7 +4,6 @@ import { Toaster } from 'react-hot-toast'
 import Header from './components/Header'
 import ScrollToTop from './components/ScrollToTop'
 import ProtectedRoute from './components/ProtectedRoute'
-import AutoTranslator from './components/AutoTranslator'
 import Home from './pages/Home'
 import Gallery from './pages/Gallery'
 import Team from './pages/Team'
@@ -19,6 +18,7 @@ import BroadcastPost from './pages/BroadcastPost'
 import Users from './pages/Users'
 import NotFound from './pages/NotFound'
 import { useEffect } from 'react'
+import { AutoTranslator } from './components/AutoTranslator'
 
 function App() {
   // #region agent log
@@ -40,8 +40,8 @@ function App() {
 
   return (
     <Router>
-      <ScrollToTop />
       <AutoTranslator />
+      <ScrollToTop />
       <div className="min-h-screen bg-black">
         <Header />
         <Routes>

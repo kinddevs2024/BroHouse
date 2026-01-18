@@ -11,19 +11,19 @@ export default withMT({
   theme: {
     extend: {
       colors: {
-        // Premium Black & Gold Palette
-        'gold': '#B8860B',
-        'gold-dark': '#C59A44',
-        'bg-primary': '#000000',
-        'bg-secondary': '#1A1A1A',
-        'bg-secondary-alt': '#222222',
+        // Doctor Palette
+        'gold': '#2A7FBA',
+        'gold-dark': '#1F6AA1',
+        'bg-primary': '#222222',
+        'bg-secondary': '#49535A',
+        'bg-secondary-alt': '#DDDDDD',
         'text-primary': '#FFFFFF',
-        'text-secondary': '#CFCFCF',
+        'text-secondary': '#DDDDDD',
         // Keep old colors for backward compatibility during transition
-        'barber-gold': '#B8860B',
-        'barber-olive': '#C59A44',
-        'barber-dark': '#1A1A1A',
-        'barber-light': '#CFCFCF',
+        'barber-gold': '#2A7FBA',
+        'barber-olive': '#1F6AA1',
+        'barber-dark': '#222222',
+        'barber-light': '#DDDDDD',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],

@@ -64,7 +64,7 @@ function ContactForm() {
         placeholder="Введите ваше имя"
         required
         size="lg"
-        className="!text-white !bg-[#1A1A1A] !border-gold !border-opacity-30"
+        className="!text-white !bg-[#49535A] !border-gold !border-opacity-30"
         labelProps={{
           className: "hidden"
         }}
@@ -79,7 +79,7 @@ function ContactForm() {
         rows={5}
         required
         size="lg"
-        className="!text-white !bg-[#1A1A1A] !border-gold !border-opacity-30 min-h-[120px]"
+        className="!text-white !bg-[#49535A] !border-gold !border-opacity-30 min-h-[120px]"
         labelProps={{
           className: "hidden"
         }}
@@ -114,7 +114,7 @@ function ContactForm() {
           </span>
         )}
       </Button>
-      <p className="text-[#CFCFCF] text-xs sm:text-sm opacity-70 text-center">
+      <p className="text-[#DDDDDD] text-xs sm:text-sm opacity-70 text-center">
         Ваше сообщение будет отправлено на наш сервер
       </p>
     </form>
@@ -122,3 +122,4 @@ function ContactForm() {
 }
 
 export default ContactForm
+

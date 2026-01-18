@@ -6,7 +6,7 @@ import Footer from "../components/Footer";
 
 function Delivery() {
   return (
-    <div className="pt-16 sm:pt-20 md:pt-[92px] min-h-screen bg-gradient-to-b from-black to-[#1A1A1A]">
+    <div className="delivery-page pt-16 sm:pt-20 md:pt-[92px] min-h-screen bg-gradient-to-b from-black to-[#49535A]">
       <section className="w-full py-8 sm:py-10 md:py-12 lg:py-16">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-[127px]">
           <div className="max-w-2xl mx-auto">
@@ -15,17 +15,11 @@ function Delivery() {
               <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2">
                 {contactInfo.tagline}
               </h1>
-              <p className="text-white opacity-90 text-base sm:text-lg mb-2">
-                {contactInfo.description}
-              </p>
-              <p className="text-white opacity-80 text-sm sm:text-base">
-                {contactInfo.subtitle}
-              </p>
             </div>
 
             {/* Instagram Link Card */}
             <motion.div
-              className="bg-[#1A1A1A] border border-gold border-opacity-30 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl mb-6"
+              className="contact-card bg-[#49535A] border border-gold border-opacity-30 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl mb-6"
               data-aos="zoom-in"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}>
@@ -50,11 +44,11 @@ function Delivery() {
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-2">
                     Instagram
                   </h2>
-                  <p className="text-[#CFCFCF] text-sm sm:text-base mb-3">
-                    Следите за нами в Instagram для последних обновлений, фотографий и специальных предложений
+                  <p className="text-[#DDDDDD] text-sm sm:text-base mb-3">
+                    Follow us on Instagram for news, photos, and special offers.
                   </p>
                   <div className="flex items-center justify-center sm:justify-start gap-2 text-gold font-semibold text-sm sm:text-base">
-                    <span>@brohouseuz</span>
+                    <span>{contactInfo.instagramHandle}</span>
                     <svg
                       className="w-4 h-4 group-hover:translate-x-1 transition-transform"
                       fill="none"
@@ -74,10 +68,10 @@ function Delivery() {
 
             {/* Contact Information */}
             <div
-              className="bg-[#1A1A1A] border border-gold border-opacity-30 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl"
+              className="contact-card bg-[#49535A] border border-gold border-opacity-30 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl"
               data-aos="fade-up">
               <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-6 text-center">
-                Контактная информация
+                Contact information
               </h2>
               <div className="space-y-4">
                 <div className="flex items-start gap-4">
@@ -102,8 +96,8 @@ function Delivery() {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-white mb-1">Адрес</h3>
-                    <p className="text-[#CFCFCF] text-sm sm:text-base">
+                    <h3 className="font-semibold text-white mb-1">Address</h3>
+                    <p className="text-[#DDDDDD] text-sm sm:text-base">
                       {contactInfo.address}
                     </p>
                   </div>
@@ -125,10 +119,10 @@ function Delivery() {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-white mb-1">Телефон</h3>
+                    <h3 className="font-semibold text-white mb-1">Phone</h3>
                     <a
                       href={`tel:${contactInfo.phone}`}
-                      className="text-[#CFCFCF] hover:text-gold transition-colors text-sm sm:text-base">
+                      className="text-[#DDDDDD] hover:text-gold transition-colors text-sm sm:text-base">
                       {contactInfo.phone}
                     </a>
                   </div>
@@ -145,15 +139,23 @@ function Delivery() {
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         strokeWidth={2}
-                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                        d="M22 2L11 13"
+                      />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M22 2L15 22l-4-9-9-4 20-7z"
                       />
                     </svg>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-white mb-1">Электронная почта</h3>
+                    <h3 className="font-semibold text-white mb-1">Telegram</h3>
                     <a
-                      href={`mailto:${contactInfo.email}`}
-                      className="text-[#CFCFCF] hover:text-gold transition-colors text-sm sm:text-base">
+                      href={contactInfo.telegramBot}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#DDDDDD] hover:text-gold transition-colors text-sm sm:text-base">
                       {contactInfo.email}
                     </a>
                   </div>
@@ -170,3 +172,5 @@ function Delivery() {
 }
 
 export default Delivery;
+
+

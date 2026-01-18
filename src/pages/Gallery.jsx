@@ -55,7 +55,11 @@ function Gallery() {
               return (
                 <motion.div
                   key={globalIndex}
-                  className="w-full h-[200px] xs:h-[220px] sm:h-[250px] md:h-[280px] lg:h-[300px] rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer border border-gold border-opacity-20 hover:border-gold hover:border-opacity-50 transition-all gold-glow-hover"
+                  className={`w-full ${
+                    imgSrc === "/xatna.jpg" && globalIndex < 2
+                      ? "h-[240px] xs:h-[260px] sm:h-[280px] md:h-[300px] lg:h-[320px]"
+                      : "h-[200px] xs:h-[220px] sm:h-[250px] md:h-[280px] lg:h-[300px]"
+                  } rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer border border-gold border-opacity-20 hover:border-gold hover:border-opacity-50 transition-all gold-glow-hover`}
                   data-aos="zoom-in"
                   data-aos-delay={i * 50}
                   whileHover={{ scale: 1.05 }}
@@ -63,7 +67,11 @@ function Gallery() {
                   <img
                     src={imgSrc}
                     alt={`Gallery image ${globalIndex + 1}`}
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full${
+                      imgSrc === "/xatna.jpg" && globalIndex < 2
+                        ? " object-cover object-[center_28%]"
+                        : " object-cover"
+                    }`}
                     loading="lazy"
                   />
                 </motion.div>
@@ -77,8 +85,8 @@ function Gallery() {
               <button
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="px-4 py-2 bg-[#1A1A1A] border border-gold border-opacity-30 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gold hover:text-black hover:border-gold transition-colors">
-                Назад
+                className="px-4 py-2 bg-[#49535A] border border-gold border-opacity-30 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gold hover:text-black hover:border-gold transition-colors">
+                Prev
               </button>
               
               <div className="flex gap-1 sm:gap-2">
@@ -97,7 +105,7 @@ function Gallery() {
                         className={`px-3 sm:px-4 py-2 rounded-lg transition-colors ${
                           currentPage === page
                             ? "bg-gold text-black font-bold"
-                            : "bg-[#1A1A1A] border border-gold border-opacity-30 text-white hover:bg-gold hover:text-black"
+                            : "bg-[#49535A] border border-gold border-opacity-30 text-white hover:bg-gold hover:text-black"
                         }`}>
                         {page}
                       </button>
@@ -119,8 +127,8 @@ function Gallery() {
               <button
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="px-4 py-2 bg-[#1A1A1A] border border-gold border-opacity-30 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gold hover:text-black hover:border-gold transition-colors">
-                Вперед
+                className="px-4 py-2 bg-[#49535A] border border-gold border-opacity-30 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gold hover:text-black hover:border-gold transition-colors">
+                Next
               </button>
             </div>
           )}
@@ -147,3 +155,6 @@ function Gallery() {
 }
 
 export default Gallery;
+
+
+

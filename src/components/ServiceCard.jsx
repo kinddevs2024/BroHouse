@@ -69,7 +69,7 @@ function ServiceCard({ service, index }) {
       data-aos-delay={index * 100}
       whileHover={{ y: -10 }}
     >
-      <div className="w-[80px] h-[80px] xs:w-[90px] xs:h-[90px] sm:w-[100px] sm:h-[100px] md:w-[121px] md:h-[119px] bg-[#1A1A1A] border border-gold border-opacity-30 rounded-lg flex items-center justify-center overflow-hidden">
+      <div className="w-[80px] h-[80px] xs:w-[90px] xs:h-[90px] sm:w-[100px] sm:h-[100px] md:w-[121px] md:h-[119px] bg-[#49535A] border border-gold border-opacity-30 rounded-lg flex items-center justify-center overflow-hidden">
         {imageUrl && !imageError ? (
           <img
             src={imageUrl}
@@ -88,7 +88,7 @@ function ServiceCard({ service, index }) {
         <p className="text-sm text-gold text-center font-semibold">{service.price}</p>
       )}
       {service.duration && !service.price && (
-        <p className="text-sm text-[#CFCFCF] text-center">{service.duration} min</p>
+        <p className="text-sm text-[#DDDDDD] text-center">{service.duration} min</p>
       )}
       <Button
         size="lg"
@@ -103,3 +103,4 @@ function ServiceCard({ service, index }) {
 }
 
 export default ServiceCard
+

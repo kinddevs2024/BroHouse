@@ -10,15 +10,21 @@ import {
 import { contactInfo } from "../data/contact";
 import Footer from "../components/Footer";
 import { fetchWithTimeout } from "../utils/api";
+import { useLanguage } from "../context/LanguageContext";
+import { getTranslation } from "../data/translations";
 
 function Booking() {
+  const { language } = useLanguage();
+  const t = (key) => getTranslation(language, key);
+  const USE_OFFLINE_BOOKING = true;
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
     barber_id: "",
     service_ids: [], // Changed to array for multiple selection
     date: "",
     time: "",
-    name: "",
+    first_name: "",
+    last_name: "",
     phone: "",
   });
   const [services, setServices] = useState([]);
@@ -33,6 +39,31 @@ function Booking() {
   const [customTime, setCustomTime] = useState("");
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedCategory, setSelectedCategory] = useState("all"); // YouTube-style category filter
+
+  const bookingDays = [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+  ];
+  const bookingShortDays = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+  const bookingMonths = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
 
   // Get today's date in YYYY-MM-DD format
   const today = new Date().toISOString().split("T")[0];
@@ -72,6 +103,41 @@ function Booking() {
     // Fetch services, categories, and barbers from API
     const fetchData = async () => {
       try {
+        if (USE_OFFLINE_BOOKING) {
+          setError("");
+          setServices([
+            {
+              id: "xatna-lazer",
+              _id: "xatna-lazer",
+              name: "Laser circumcision",
+              title: "Laser circumcision",
+              price: "400,000 UZS",
+              duration: "30",
+            },
+            {
+              id: "xatna-eskicha",
+              _id: "xatna-eskicha",
+              name: "Traditional circumcision",
+              title: "Traditional circumcision",
+              price: "450,000 UZS",
+              duration: "40",
+            },
+          ]);
+          setCategories([
+            { id: "xatna", _id: "xatna", name: "Circumcision" },
+          ]);
+          setBarbers([
+            {
+              id: "doctor-1",
+              _id: "doctor-1",
+              name: "Husanbek Mansurov",
+              fullName: "Husanbek Mansurov",
+            },
+          ]);
+          setLoading(false);
+          return;
+        }
+
         console.log(
           "Fetching services from:",
           `${SERVICES_BASE_URL}${API_ENDPOINTS.services}`
@@ -219,16 +285,10 @@ function Booking() {
       } catch (err) {
         console.error("Error fetching data:", err);
         if (err.message && err.message.includes("timeout")) {
-          setError(
-            "Backend не ответил (5 секунд). Пожалуйста, попробуйте еще раз."
-          );
+          setError(err.message || t("booking.errorNetwork"));
         } else {
-          setError(
-            "Не удалось загрузить данные с backend. Пожалуйста, попробуйте еще раз."
-          );
+          setError(t("booking.errorNetwork"));
         }
-        setServices([]);
-        setBarbers([]);
       } finally {
         setLoading(false);
       }
@@ -240,67 +300,53 @@ function Booking() {
   const handleFormSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setError("");
-    setSuccess(false);
+    setError(t("booking.errorStep1"));
 
     try {
-      // Match API structure: phone_number, client_name, service_ids (array), barber_id, date, time
-      const bookingData = {
+      const payload = {
         phone_number: formData.phone,
-        barber_id: parseInt(formData.barber_id),
-        service_ids: formData.service_ids.map((id) => parseInt(id)), // Array of selected service IDs
+        barber_id: formData.barber_id ? parseInt(formData.barber_id, 10) : null,
+        service_ids: (formData.service_ids || []).map((id) => parseInt(id, 10)),
         date: formData.date || today,
         time: formData.time,
-        client_name: formData.name,
+        client_name: `${formData.first_name} ${formData.last_name}`.trim(),
       };
 
-      console.log("Submitting booking:", bookingData);
-
-      const response = await fetch(
+      const response = await fetchWithTimeout(
         `${BOOKINGS_BASE_URL}${API_ENDPOINTS.bookings}`,
         {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
             Accept: "*/*",
+            "Content-Type": "application/json",
           },
-          body: JSON.stringify(bookingData),
+          body: JSON.stringify(payload),
           mode: "cors",
-        }
+        },
+        5000
       );
 
-      const data = await response.json();
-      console.log("Booking response:", data);
-
-      if (response.ok || response.status === 201) {
-        setSuccess(true);
-        setFormData({
-          barber_id: "",
-          service_ids: [], // Reset to empty array
-          date: today,
-          time: "",
-          name: "",
-          phone: "",
-        });
-        setSelectedBarber(null);
-        setCurrentStep(1);
-        setTimeout(() => {
-          setSuccess(false);
-        }, 5000);
-      } else {
-        const errorMessage =
-          data.message ||
-          data.error ||
-          `Запись не удалась (${response.status}). Пожалуйста, попробуйте еще раз.`;
-        setError(errorMessage);
-        console.error("Booking failed:", data);
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error("Booking submit error:", errorText);
+        throw new Error("Booking submission failed");
       }
+
+      setSuccess(true);
+      setFormData({
+        barber_id: "",
+        service_ids: [],
+        date: today,
+        time: "",
+        first_name: "",
+        last_name: "",
+        phone: "",
+      });
+      setSelectedBarber(null);
+      setCurrentStep(1);
     } catch (err) {
-      console.error("Booking error:", err);
-      setError(
-        err.message ||
-          "Ошибка сети. Пожалуйста, проверьте подключение к интернету и попробуйте еще раз."
-      );
+      console.error("Error submitting booking:", err);
+      setError(err.message || "Booking submission failed");
     } finally {
       setIsSubmitting(false);
     }
@@ -311,7 +357,7 @@ function Booking() {
       ...formData,
       [name]: value,
     });
-    if (error) setError("");
+    if (error) setError(t("booking.errorStep2"));
 
     // When barber is selected, update selectedBarber state
     if (name === "barber_id") {
@@ -347,7 +393,7 @@ function Booking() {
         };
       }
     });
-    if (error) setError("");
+    if (error) setError(t("booking.errorStep1"));
   };
 
   const handleCustomTimeChange = (value) => {
@@ -363,14 +409,12 @@ function Booking() {
             ...formData,
             time: value,
           });
-          setError("");
+          setError(t("booking.errorStep2"));
         } else {
-          setError("Время должно быть с 8:00 до 21:00");
+          setError(t("booking.errorTimeRange"));
         }
       } else if (value.length === 5) {
-        setError(
-          "Неверный формат времени. Пожалуйста, введите в формате ЧЧ:ММ (например: 14:30)"
-        );
+        setError(t("booking.errorTimeFormat"));
       }
     } else {
       setFormData({
@@ -402,16 +446,16 @@ function Booking() {
 
   const handleNext = () => {
     if (currentStep === 1) {
-      // Validate step 1: barber, date, and time must be selected
+      // Validate step 1: doctor, date, and time must be selected
       if (!formData.barber_id || !formData.date || !formData.time) {
-        setError("Пожалуйста, выберите барбера, дату и время");
+        setError(t("booking.errorStep1"));
         return;
       }
       setCurrentStep(2);
     } else if (currentStep === 2) {
       // Validate step 2: at least one service must be selected
       if (!formData.service_ids || formData.service_ids.length === 0) {
-        setError("Пожалуйста, выберите хотя бы одну услугу");
+        setError(t("booking.errorStep2"));
         return;
       }
       setCurrentStep(3);
@@ -430,32 +474,7 @@ function Booking() {
   const formatDateDisplay = (dateString) => {
     if (!dateString) return "";
     const date = new Date(dateString + "T00:00:00");
-    const days = [
-      "Воскресенье",
-      "Понедельник",
-      "Вторник",
-      "Среда",
-      "Четверг",
-      "Пятница",
-      "Суббота",
-    ];
-    const months = [
-      "Январь",
-      "Февраль",
-      "Март",
-      "Апрель",
-      "Май",
-      "Июнь",
-      "Июль",
-      "Август",
-      "Сентябрь",
-      "Октябрь",
-      "Ноябрь",
-      "Декабрь",
-    ];
-    return `${days[date.getDay()]}, ${date.getDate()} ${
-      months[date.getMonth()]
-    }`;
+    return `${bookingDays[date.getDay()]}, ${date.getDate()} ${bookingMonths[date.getMonth()]}`;
   };
 
   // Calendar functions
@@ -530,28 +549,15 @@ function Booking() {
     return dateString < today;
   };
 
-  const monthNames = [
-    "Январь",
-    "Февраль",
-    "Март",
-    "Апрель",
-    "Май",
-    "Июнь",
-    "Июль",
-    "Август",
-    "Сентябрь",
-    "Октябрь",
-    "Ноябрь",
-    "Декабрь",
-  ];
-  const dayNames = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+  const monthNames = bookingMonths;
+  const dayNames = bookingShortDays;
 
   if (loading) {
     return (
       <div className="pt-16 sm:pt-20 md:pt-[92px] min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gold mx-auto mb-4"></div>
-          <p className="text-white">Загрузка...</p>
+          <p className="text-white">{t("booking.loading")}</p>
         </div>
       </div>
     );
@@ -563,7 +569,7 @@ function Booking() {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-[127px]">
           <div className="max-w-4xl mx-auto">
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6 text-center">
-              Запись на прием
+              {t("booking.title")}
             </h1>
 
             {/* Step Indicator */}
@@ -571,59 +577,53 @@ function Booking() {
               <div className="flex items-center space-x-4">
                 <div
                   className={`flex items-center ${
-                    currentStep >= 1 ? "text-gold" : "text-[#CFCFCF]"
+                    currentStep >= 1 ? "text-gold" : "text-[#DDDDDD]"
                   }`}>
                   <div
                     className={`w-10 h-10 rounded-full flex items-center justify-center border-2 ${
                       currentStep >= 1
                         ? "border-gold bg-gold text-black"
-                        : "border-[#CFCFCF] bg-[#1A1A1A]"
+                        : "border-[#DDDDDD] bg-[#49535A]"
                     }`}>
-                    {currentStep > 1 ? "✓" : "1"}
+                    {currentStep > 1 ? "?" : "1"}
                   </div>
-                  <span className="ml-2 text-sm font-medium hidden sm:inline">
-                    Барбер и время
-                  </span>
+                  <span className="ml-2 text-sm font-medium hidden sm:inline">{t("booking.step1")}</span>
                 </div>
                 <div
                   className={`w-12 h-0.5 ${
-                    currentStep >= 2 ? "bg-gold" : "bg-[#CFCFCF]"
+                    currentStep >= 2 ? "bg-gold" : "bg-[#DDDDDD]"
                   }`}></div>
                 <div
                   className={`flex items-center ${
-                    currentStep >= 2 ? "text-gold" : "text-[#CFCFCF]"
+                    currentStep >= 2 ? "text-gold" : "text-[#DDDDDD]"
                   }`}>
                   <div
                     className={`w-10 h-10 rounded-full flex items-center justify-center border-2 ${
                       currentStep >= 2
                         ? "border-gold bg-gold text-black"
-                        : "border-[#CFCFCF] bg-[#1A1A1A]"
+                        : "border-[#DDDDDD] bg-[#49535A]"
                     }`}>
-                    {currentStep > 2 ? "✓" : "2"}
+                    {currentStep > 2 ? "?" : "2"}
                   </div>
-                  <span className="ml-2 text-sm font-medium hidden sm:inline">
-                    Услуга
-                  </span>
+                  <span className="ml-2 text-sm font-medium hidden sm:inline">{t("booking.step2")}</span>
                 </div>
                 <div
                   className={`w-12 h-0.5 ${
-                    currentStep >= 3 ? "bg-gold" : "bg-[#CFCFCF]"
+                    currentStep >= 3 ? "bg-gold" : "bg-[#DDDDDD]"
                   }`}></div>
                 <div
                   className={`flex items-center ${
-                    currentStep >= 3 ? "text-gold" : "text-[#CFCFCF]"
+                    currentStep >= 3 ? "text-gold" : "text-[#DDDDDD]"
                   }`}>
                   <div
                     className={`w-10 h-10 rounded-full flex items-center justify-center border-2 ${
                       currentStep >= 3
                         ? "border-gold bg-gold text-black"
-                        : "border-[#CFCFCF] bg-[#1A1A1A]"
+                        : "border-[#DDDDDD] bg-[#49535A]"
                     }`}>
                     3
                   </div>
-                  <span className="ml-2 text-sm font-medium hidden sm:inline">
-                    Данные
-                  </span>
+                  <span className="ml-2 text-sm font-medium hidden sm:inline">{t("booking.step3")}</span>
                 </div>
               </div>
             </div>
@@ -636,279 +636,129 @@ function Booking() {
 
             {success && (
               <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg text-sm mb-4">
-                ✅ Запись успешно создана!
+                {t("booking.success")}
               </div>
             )}
 
-            <div className="bg-[#1A1A1A] border border-gold border-opacity-30 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 shadow-lg">
-              {/* Step 1: Barber and Time Selection */}
+            <div className="bg-[#49535A] border border-gold border-opacity-30 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 shadow-lg">
+              {/* Step 1: Doctor and Time Selection */}
               {currentStep === 1 && (
                 <div className="space-y-6">
-                  <h2 className="text-xl sm:text-2xl font-bold text-white mb-4">
-                    Выберите барбера и время
+                  <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">
+                    {t("booking.step1Title")}
                   </h2>
 
-                  {/* Barbers Selection */}
                   <div>
-                    <label className="block text-sm font-medium text-white mb-3">
-                      Выберите барбера
+                    <label className="block text-sm font-medium text-white mb-2">
+                      {t("booking.selectDoctor")}
                     </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                      {barbers.map((barber) => {
-                        const barberId = String(barber.id || barber._id);
-                        const isSelected = formData.barber_id === barberId;
-                        return (
-                          <button
-                            key={barberId}
-                            type="button"
-                            onClick={() =>
-                              handleInputChange("barber_id", barberId)
-                            }
-                            className={`p-4 rounded-lg border-2 transition-all text-left ${
-                              isSelected
-                                ? "border-gold bg-gold/10"
-                                : "border-gold border-opacity-30 hover:border-gold/50 bg-[#222222]"
-                            }`}>
-                            <h3 className="font-bold text-lg text-white mb-1">
-                              {barber.name || barber.fullName || "Barber"}
-                            </h3>
-                            <p className="text-sm text-[#CFCFCF]">
-                              Время работы: 08:00 - 23:00
-                            </p>
-                            {isSelected && (
-                              <p className="text-sm text-gold font-semibold mt-2">
-                                ✓ Выбрано
-                              </p>
-                            )}
-                          </button>
-                        );
-                      })}
+                    <select
+                      value={formData.barber_id}
+                      onChange={(e) => handleInputChange("barber_id", e.target.value)}
+                      className="w-full bg-[#222222] border border-gold border-opacity-30 text-white rounded-lg px-3 py-2">
+                      <option value="">{t("booking.selectDoctor")}</option>
+                      {barbers.map((barber) => (
+                        <option key={barber._id} value={barber._id}>
+                          {barber.fullName || barber.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-white mb-2">
+                      {t("booking.selectDate")}
+                    </label>
+                    <div className="bg-[#222222] border border-gold border-opacity-30 rounded-lg p-4">
+                      <div className="flex items-center justify-between mb-3">
+                        <Button
+                          type="button"
+                          variant="text"
+                          className="text-white"
+                          onClick={handlePrevMonth}>
+                          {"<"}
+                        </Button>
+                        <span className="text-white font-semibold">
+                          {monthNames[currentMonth.getMonth()]} {currentMonth.getFullYear()}
+                        </span>
+                        <Button
+                          type="button"
+                          variant="text"
+                          className="text-white"
+                          onClick={handleNextMonth}>
+                          {">"}
+                        </Button>
+                      </div>
+                      <div className="grid grid-cols-7 gap-2 text-center text-xs text-[#DDDDDD] mb-2">
+                        {dayNames.map((day) => (
+                          <div key={day}>{day}</div>
+                        ))}
+                      </div>
+                      <div className="grid grid-cols-7 gap-2">
+                        {getDaysInMonth(currentMonth).map((day, idx) => {
+                          if (!day) {
+                            return <div key={`empty-${idx}`} />;
+                          }
+                          const isSelected = isDateSelected(day);
+                          const isToday = isDateToday(day);
+                          const isPast = isDatePast(day);
+                          return (
+                            <button
+                              key={day}
+                              type="button"
+                              disabled={isPast}
+                              onClick={() => handleDateSelect(day)}
+                              className={`w-9 h-9 rounded-full text-sm ${
+                                isSelected
+                                  ? "bg-gold text-black"
+                                  : isToday
+                                  ? "border border-gold text-white"
+                                  : "text-white"
+                              } ${isPast ? "opacity-40 cursor-not-allowed" : "hover:bg-gold/20"}`}>
+                              {day}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
 
-                  {/* Date Selection Calendar */}
-                  {formData.barber_id && (
-                    <div className="mb-4">
-                      <label className="block text-sm font-medium text-white mb-2">
-                        Выберите дату
-                      </label>
-                      <div className="bg-[#222222] border border-gold border-opacity-30 rounded-lg p-2 shadow-sm max-w-md mx-auto">
-                        {/* Calendar Header */}
-                        <div className="flex items-center justify-between mb-2">
-                          <button
-                            type="button"
-                            onClick={handlePrevMonth}
-                            className="p-1 hover:bg-gold hover:bg-opacity-20 rounded transition-colors">
-                            <svg
-                              className="w-4 h-4 text-gold"
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24">
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M15 19l-7-7 7-7"
-                              />
-                            </svg>
-                          </button>
-                          <h3 className="text-sm font-semibold text-white">
-                            {monthNames[currentMonth.getMonth()]}{" "}
-                            {currentMonth.getFullYear()}
-                          </h3>
-                          <button
-                            type="button"
-                            onClick={handleNextMonth}
-                            className="p-1 hover:bg-gold hover:bg-opacity-20 rounded transition-colors">
-                            <svg
-                              className="w-4 h-4 text-gold"
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24">
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M9 5l7 7-7 7"
-                              />
-                            </svg>
-                          </button>
-                        </div>
-
-                        {/* Calendar Grid */}
-                        <div className="grid grid-cols-7 gap-0.5 mb-1">
-                          {dayNames.map((day) => (
-                            <div
-                              key={day}
-                              className="text-center text-[10px] font-semibold text-[#CFCFCF] py-1">
-                              {day}
-                            </div>
-                          ))}
-                        </div>
-                        <div className="grid grid-cols-7 gap-0.5">
-                          {getDaysInMonth(currentMonth).map((day, index) => {
-                            if (day === null) {
-                              return (
-                                <div
-                                  key={`empty-${index}`}
-                                  className="aspect-square"
-                                />
-                              );
-                            }
-                            const isSelected = isDateSelected(day);
-                            const isToday = isDateToday(day);
-                            const isPast = isDatePast(day);
-
-                            return (
-                              <button
-                                key={day}
-                                type="button"
-                                onClick={() => !isPast && handleDateSelect(day)}
-                                disabled={isPast}
-                                className={`aspect-square rounded text-xs font-medium transition-all ${
-                                  isSelected
-                                    ? "bg-gold text-black shadow-md scale-105"
-                                    : isToday
-                                    ? "bg-gold/20 text-white border border-gold"
-                                    : isPast
-                                    ? "text-[#666666] cursor-not-allowed"
-                                    : "text-white hover:bg-gold hover:bg-opacity-20 hover:border-gold/50 border border-transparent"
-                                }`}>
-                                {day}
-                              </button>
-                            );
-                          })}
-                        </div>
-                        {formData.date && (
-                          <div className="mt-2 pt-2 border-t border-gold border-opacity-20">
-                            <p className="text-xs text-[#CFCFCF]">
-                              Выбранная дата:
-                            </p>
-                            <p className="text-sm font-bold text-gold">
-                              {formatDateDisplay(formData.date)}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Time Selection - Organized by Hours with Switch Buttons */}
-                  {formData.barber_id && (
-                    <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <label className="block text-sm font-medium text-white">
-                          Выберите время
-                        </label>
+                  <div>
+                    <label className="block text-sm font-medium text-white mb-2">
+                      {t("booking.selectTime")}
+                    </label>
+                    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
+                      {Object.values(timeSlotsByHour).flat().map((slot) => (
                         <button
+                          key={slot}
                           type="button"
-                          onClick={toggleCustomTime}
-                          className={`text-xs px-3 py-1.5 rounded-lg transition-all ${
-                            useCustomTime
-                              ? "bg-gold text-black"
-                              : "bg-[#222222] border border-gold border-opacity-30 text-white hover:bg-gold hover:text-black"
+                          onClick={() => handleInputChange("time", slot)}
+                          className={`px-3 py-2 rounded-lg text-sm border ${
+                            formData.time === slot
+                              ? "bg-gold text-black border-gold"
+                              : "border-gold border-opacity-30 text-white hover:bg-gold/10"
                           }`}>
-                          {useCustomTime ? "Часы" : "Другое время"}
+                          {slot}
                         </button>
-                      </div>
-
-                      {!useCustomTime ? (
-                        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3">
-                          {Object.entries(timeSlotsByHour).map(
-                            ([hour, slots]) => {
-                              const hourNum = parseInt(hour);
-                              const time = slots[0]; // Only one time slot per hour now
-                              const isSelected = formData.time === time;
-                              const displayHour =
-                                hourNum < 12
-                                  ? `${hourNum}:00`
-                                  : hourNum === 12
-                                  ? "12:00"
-                                  : `${hourNum}:00`;
-                              const period = hourNum < 12 ? "AM" : "PM";
-
-                              return (
-                                <button
-                                  key={hour}
-                                  type="button"
-                                  onClick={() =>
-                                    handleInputChange("time", time)
-                                  }
-                                  className={`relative px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 ${
-                                    isSelected
-                                      ? "bg-gold text-black shadow-lg transform scale-105"
-                                      : "bg-[#222222] border border-gold border-opacity-30 text-white hover:bg-gold hover:text-black hover:shadow-md"
-                                  }`}
-                                  disabled={isSubmitting}>
-                                  <div className="text-center">
-                                    <div className="text-base font-bold">
-                                      {displayHour}
-                                    </div>
-                                    <div className="text-xs opacity-75">
-                                      {period}
-                                    </div>
-                                  </div>
-                                    {isSelected && (
-                                      <span className="absolute -top-1 -right-1 w-5 h-5 bg-black rounded-full flex items-center justify-center">
-                                        <svg
-                                          className="w-3 h-3 text-gold"
-                                        fill="currentColor"
-                                        viewBox="0 0 20 20">
-                                        <path
-                                          fillRule="evenodd"
-                                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                          clipRule="evenodd"
-                                        />
-                                      </svg>
-                                    </span>
-                                  )}
-                                </button>
-                              );
-                            }
-                          )}
-                        </div>
-                      ) : (
-                        <div className="space-y-3">
-                          <Input
-                            type="time"
-                            name="customTime"
-                            value={customTime}
-                            onChange={(e) =>
-                              handleCustomTimeChange(e.target.value)
-                            }
-                            label="Введите другое время"
-                            placeholder="ЧЧ:ММ (например: 14:30)"
-                            size="lg"
-                            disabled={isSubmitting}
-                            min="08:00"
-                            max="21:00"
-                          />
-                          <p className="text-xs text-gray-500">
-                            Пожалуйста, введите время с 8:00 до 21:00
-                          </p>
-                          {formData.time && (
-                            <div className="p-3 bg-gold/10 border border-gold rounded-lg">
-                              <p className="text-sm text-[#CFCFCF]">
-                                Выбранное время:
-                              </p>
-                              <p className="text-base font-bold text-gold">
-                                {formData.time}
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                      )}
+                      ))}
                     </div>
-                  )}
+                  </div>
 
-                  <div className="flex justify-end pt-4">
+                  <div className="flex justify-between pt-4">
+                    <Button
+                      type="button"
+                      onClick={handlePrevious}
+                      variant="outlined"
+                      size="lg"
+                      className="border-gold border-opacity-30 text-white hover:bg-gold hover:text-black">
+                      {t("booking.back")}
+                    </Button>
                     <Button
                       type="button"
                       onClick={handleNext}
-                      disabled={!formData.barber_id || !formData.time}
                       size="lg"
                       className="bg-gold hover:bg-gold-dark text-black font-semibold">
-                      Keyingi
+                      {t("booking.next")}
                     </Button>
                   </div>
                 </div>
@@ -918,33 +768,19 @@ function Booking() {
               {currentStep === 2 && (
                 <div className="space-y-6">
                   <h2 className="text-xl sm:text-2xl font-bold text-white mb-4">
-                    Выберите услугу
+                    {t("booking.step2Title")}
                   </h2>
 
-                  {/* Selected Barber and Time Summary */}
-                  {selectedBarber && (
-                    <div className="bg-[#222222] border border-gold border-opacity-20 rounded-lg p-4 mb-4">
-                      <p className="text-sm text-[#CFCFCF] mb-1">Выбрано:</p>
-                      <p className="font-semibold text-white">
-                        {selectedBarber.name || selectedBarber.fullName} -{" "}
-                        {formData.date} {formData.time}
-                      </p>
-                    </div>
-                  )}
-
-                  {/* Services Selection */}
                   <div>
                     <label className="block text-sm font-medium text-white mb-3">
-                      Выберите услугу{" "}
+                      {t("booking.selectService")}
                       {formData.service_ids.length > 0 &&
-                        `(${formData.service_ids.length} выбрано)`}
+                        `(${t("booking.selectedCount").replace("{count}", formData.service_ids.length)})`}
                     </label>
-                    
-                    {/* YouTube-style Category Tabs */}
+
                     {categories.length > 0 && (
                       <div className="mb-6 overflow-x-auto pb-2">
                         <div className="flex gap-2 min-w-max">
-                          {/* All Categories Button */}
                           <button
                             type="button"
                             onClick={() => setSelectedCategory("all")}
@@ -953,14 +789,13 @@ function Booking() {
                                 ? "bg-gold text-black shadow-md"
                                 : "bg-[#222222] border border-gold border-opacity-30 text-white hover:bg-gold hover:text-black"
                             }`}>
-                            Все
+                            {t("booking.allCategories")}
                           </button>
-                          
-                          {/* Category Buttons */}
+
                           {categories.map((category) => {
                             const categoryId = String(category.id || category._id);
                             const isSelected = selectedCategory === categoryId;
-                            
+
                             return (
                               <button
                                 key={categoryId}
@@ -980,12 +815,10 @@ function Booking() {
                       </div>
                     )}
 
-                    {/* Filtered Services Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {(() => {
-                        // Filter services based on selected category
                         let filteredServices = services;
-                        
+
                         if (selectedCategory !== "all" && categories.length > 0) {
                           filteredServices = services.filter((service) => {
                             const serviceCategoryId = String(service.category_id);
@@ -995,8 +828,8 @@ function Booking() {
 
                         if (filteredServices.length === 0) {
                           return (
-                            <div className="col-span-2 text-center py-8 text-[#CFCFCF]">
-                              <p>Услуги не найдены в этой категории</p>
+                            <div className="col-span-2 text-center py-8 text-[#DDDDDD]">
+                              <p>{t("booking.noServices")}</p>
                             </div>
                           );
                         }
@@ -1031,7 +864,6 @@ function Booking() {
                                   ? "border-gold bg-gold/10"
                                   : "border-gold border-opacity-30 bg-[#222222] hover:border-gold/50"
                               }`}>
-                              {/* Service Image */}
                               {serviceImageUrl ? (
                                 <div className="w-full h-32 mb-3 rounded-lg overflow-hidden bg-gray-100 relative">
                                   <img
@@ -1045,13 +877,12 @@ function Booking() {
                                   />
                                 </div>
                               ) : null}
-                              
-                              {/* Checkbox indicator */}
+
                               <div
                                 className={`absolute top-3 right-3 w-6 h-6 rounded border-2 flex items-center justify-center z-10 ${
                                   isSelected
                                     ? "border-gold bg-gold"
-                                    : "border-gold border-opacity-30 bg-[#1A1A1A]"
+                                    : "border-gold border-opacity-30 bg-[#49535A]"
                                 }`}>
                                 {isSelected && (
                                   <svg
@@ -1075,7 +906,7 @@ function Booking() {
                                 </p>
                               )}
                               {serviceDuration && (
-                                <p className="text-sm text-[#CFCFCF]">
+                                <p className="text-sm text-[#DDDDDD]">
                                   {serviceDuration}
                                 </p>
                               )}
@@ -1093,7 +924,7 @@ function Booking() {
                       variant="outlined"
                       size="lg"
                       className="border-gold border-opacity-30 text-white hover:bg-gold hover:text-black">
-                      Назад
+                      {t("booking.back")}
                     </Button>
                     <Button
                       type="button"
@@ -1104,7 +935,7 @@ function Booking() {
                       }
                       size="lg"
                       className="bg-gold hover:bg-gold-dark text-black font-semibold">
-                      Далее
+                      {t("booking.next")}
                     </Button>
                   </div>
                 </div>
@@ -1113,54 +944,62 @@ function Booking() {
               {/* Step 3: Personal Details */}
               {currentStep === 3 && (
                 <form onSubmit={handleFormSubmit} className="space-y-6">
-                  <h2 className="text-xl sm:text-2xl font-bold text-white mb-4">
-                    Личные данные
-                  </h2>
+                  <h2 className="text-xl sm:text-2xl font-bold text-white mb-4">{t("booking.personalDetails")}</h2>
 
                   {/* Summary */}
                   <div className="bg-[#222222] border border-gold border-opacity-20 rounded-lg p-4 mb-4">
-                    <p className="text-sm text-[#CFCFCF] mb-2">
-                      Информация о записи:
-                    </p>
+                    <p className="text-sm text-[#DDDDDD] mb-2">{t("booking.summaryTitle")}</p>
                     {selectedBarber && (
                       <p className="text-sm text-white mb-1">
-                        <span className="font-semibold">Барбер:</span>{" "}
+                        <span className="font-semibold">{t("booking.summaryBarber")}</span>{" "}
                         {selectedBarber.name || selectedBarber.fullName}
                       </p>
                     )}
                     <p className="text-sm text-white mb-1">
-                      <span className="font-semibold">Дата и время:</span>{" "}
+                      <span className="font-semibold">{t("booking.summaryDate")}</span>{" "}
                       {formatDateDisplay(formData.date || today)}{" "}
                       {formData.time}
                     </p>
-                    {formData.service_ids &&
-                      formData.service_ids.length > 0 && (
-                        <div className="text-sm text-white">
-                          <span className="font-semibold">Услуги:</span>
-                          <ul className="list-disc list-inside mt-1 ml-2">
-                            {formData.service_ids.map((serviceId) => {
-                              const service = services.find(
-                                (s) => String(s.id || s._id) === serviceId
-                              );
-                              return (
-                                <li key={serviceId}>
-                                  {service?.name || service?.title || "N/A"}
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </div>
-                      )}
+                    {formData.service_ids && formData.service_ids.length > 0 && (
+                      <div className="text-sm text-white">
+                        <span className="font-semibold">{t("booking.summaryServices")}</span>
+                        <ul className="list-disc list-inside mt-1 ml-2">
+                          {formData.service_ids.map((serviceId) => {
+                            const service = services.find(
+                              (s) => String(s.id || s._id) === serviceId
+                            );
+                            return (
+                              <li key={serviceId}>
+                                {service?.name || service?.title || "N/A"}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    )}
                   </div>
 
-                  {/* Name Input */}
+                  {/* First Name Input */}
                   <Input
                     type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={(e) => handleInputChange("name", e.target.value)}
-                    label="Имя"
-                    placeholder="Введите ваше имя"
+                    name="first_name"
+                    value={formData.first_name}
+                    onChange={(e) => handleInputChange("first_name", e.target.value)}
+                    label={t("booking.firstNameLabel")}
+                    placeholder={t("booking.firstNamePlaceholder")}
+                    required
+                    size="lg"
+                    disabled={isSubmitting}
+                  />
+
+                  {/* Last Name Input */}
+                  <Input
+                    type="text"
+                    name="last_name"
+                    value={formData.last_name}
+                    onChange={(e) => handleInputChange("last_name", e.target.value)}
+                    label={t("booking.lastNameLabel")}
+                    placeholder={t("booking.lastNamePlaceholder")}
                     required
                     size="lg"
                     disabled={isSubmitting}
@@ -1172,8 +1011,8 @@ function Booking() {
                     name="phone"
                     value={formData.phone}
                     onChange={(e) => handleInputChange("phone", e.target.value)}
-                    label="Номер телефона"
-                    placeholder="+998 XX XXX XX XX"
+                    label={t("booking.phoneLabel")}
+                    placeholder={t("booking.phonePlaceholder")}
                     required
                     size="lg"
                     disabled={isSubmitting}
@@ -1186,18 +1025,19 @@ function Booking() {
                       variant="outlined"
                       size="lg"
                       className="border-gray-300 text-gray-700 hover:bg-gray-50"
-                      disabled={isSubmitting}>
-                      Назад
-                    </Button>
+                      disabled={isSubmitting}>{t("booking.back")}</Button>
                     <Button
                       type="submit"
                       disabled={
-                        isSubmitting || !formData.name || !formData.phone
+                        isSubmitting ||
+                        !formData.first_name ||
+                        !formData.last_name ||
+                        !formData.phone
                       }
                       size="lg"
                       className="bg-gold hover:bg-gold-dark text-black font-semibold"
                       loading={isSubmitting}>
-                      {isSubmitting ? "Создание записи..." : "Записаться"}
+                      {isSubmitting ? t("booking.submitting") : t("booking.submit")}
                     </Button>
                   </div>
                 </form>
@@ -1213,3 +1053,4 @@ function Booking() {
 }
 
 export default Booking;
+

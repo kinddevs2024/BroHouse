@@ -4,9 +4,9 @@ import { getTranslation } from "../data/translations";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 
 const languages = [
-  { code: "uzb", name: "O'zbek", flag: "🇺🇿" },
-  { code: "rus", name: "Русский", flag: "🇷🇺" },
-  { code: "eng", name: "English", flag: "🇬🇧" },
+  { code: "uzb", name: "Uzbek", flag: "UZ" },
+  { code: "rus", name: "Russian", flag: "RU" },
+  { code: "eng", name: "English", flag: "EN" },
 ];
 
 function LanguageSwitcher({ variant = "desktop" }) {

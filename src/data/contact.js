@@ -1,27 +1,27 @@
 export const contactInfo = {
-  address:
-    "Bunyodkor shoh ko'chasi, 8B, metro \"Milliy Bog'\", Tashkent, Uzbekistan",
-  phone: "+998 97 012 55 55",
-  email: "info@brohouse.uz",
-  instagram: "https://www.instagram.com/brohouseuz",
-  taplink: "https://taplink.cc/brohouseuz",
-  telegramBot: "https://t.me/brohouseuz",
-  tagline: "BROHOUSE",
-  description: "Premium Barbershop",
-  subtitle: "Профессиональные Барберы | Комфортная атмосфера",
+  address: "Shifobakhsh street, Suvlar, Tashkent, Tashkent Region",
+  phone: "97 033-55-17",
+  email: "t.me/dr_husan_admin",
+  instagram: "https://www.instagram.com/xatna_markazi_n1",
+  instagramHandle: "@xatna_markazi_n1",
+  taplink: "https://taplink.cc/xatna_markazi_n1",
+  telegramBot: "https://t.me/dr_husan_admin",
+  tagline: "Xatna Markazi",
+  description: "Bloodless, pain-free circumcision procedure",
+  subtitle: "For online consultation",
   location: {
     city: "Tashkent",
     country: "Uzbekistan",
     building: "BM Grup Building",
   },
   workingHours: [
-    { day: "ВОСКРЕСЕНЬЕ", hours: "08:00 - 23:00" },
-    { day: "ПОНЕДЕЛЬНИК", hours: "08:00 - 23:00" },
-    { day: "ВТОРНИК", hours: "08:00 - 23:00" },
-    { day: "СРЕДА", hours: "08:00 - 23:00" },
-    { day: "ЧЕТВЕРГ", hours: "08:00 - 23:00" },
-    { day: "ПЯТНИЦА", hours: "08:00 - 23:00" },
-    { day: "СУББОТА", hours: "08:00 - 23:00" },
+    { day: "monday", hours: "09:00 - 17:00" },
+    { day: "tuesday", hours: "09:00 - 17:00" },
+    { day: "wednesday", hours: "09:00 - 17:00" },
+    { day: "thursday", hours: "09:00 - 17:00" },
+    { day: "friday", hours: "09:00 - 17:00" },
+    { day: "saturday", hours: "09:00 - 17:00" },
+    { day: "sunday", hours: "09:00 - 11:00" },
   ],
   testimonials: [
     {
@@ -36,9 +36,9 @@ export const contactInfo = {
 };
 
 export const whyChooseUs = [
-  "Всегда комфортная и интересная атмосфера",
-  "Наши специалисты уделяют внимание качеству",
-  "Мы ценим время и деньги наших клиентов",
-  "Мы используем только высококачественные, гипоаллергенные премиум продукты",
-  "Наши инструменты и средства ухода очищаются, санируются и дезинфицируются после каждого использования",
+  "Professional xizmat va ehtiyotkor yondashuv",
+  "Zamonaviy uskunalar va to'liq steril sharoit",
+  "Og'riqsiz va xavfsiz amaliyot",
+  "Individual yondashuv va qulay muhit",
+  "Xizmat sifati uchun to'liq mas'uliyat",
 ];

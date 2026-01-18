@@ -2,6 +2,8 @@
 // ALL photos from 3Y4A series included
 // Owner photo (3Y4A9599.jpg) is first, then all other barbers
 export const imagePool = [
+  "/xatna.jpg",
+  "/xatna.jpg",
   "/3Y4A9599.jpg", // Owner - FIRST PLACE
   "/3Y4A9678.jpg",
   "/3Y4A0007.jpg",
