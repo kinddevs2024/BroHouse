@@ -217,7 +217,7 @@ export function AutoTranslator() {
     const targetLanguage = detectUserLanguage();
     lastLanguageRef.current = targetLanguage;
 
-    if (!targetLanguage || targetLanguage === "en") return;
+    if (!targetLanguage) return;
 
     const runTranslation = async () => {
       if (isTranslating.current) return;
@@ -257,7 +257,6 @@ export function AutoTranslator() {
       const detected = detectUserLanguage();
       if (detected && detected !== lastLanguageRef.current) {
         lastLanguageRef.current = detected;
-        if (detected === "en") return;
         scheduleRun();
       }
     }, 2000);
